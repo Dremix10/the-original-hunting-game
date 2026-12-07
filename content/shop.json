@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "generated": "2026-12-07",
+  "notes": {
+    "status": "Every item is a design placeholder proposed by Claude. None of it comes from research",
+    "prices": "price is null until Christos and Demetris set the money scale",
+    "effects": "shots = shots before reloading, reload_seconds = reload time, hit_radius = tap forgiveness multiplier"
+  },
+  "items": [
+    {"id": "single-barrel", "name_en": "Single-barrel shotgun", "kind": "gun", "starter": true, "price": null, "effect": {"shots": 1, "reload_seconds": 1.2, "hit_radius": 1.0}},
+    {"id": "side-by-side", "name_en": "Side-by-side shotgun", "kind": "gun", "starter": false, "price": null, "effect": {"shots": 2, "reload_seconds": 1.4, "hit_radius": 1.0}},
+    {"id": "over-under", "name_en": "Over-under shotgun", "kind": "gun", "starter": false, "price": null, "effect": {"shots": 2, "reload_seconds": 1.0, "hit_radius": 1.15}},
+    {"id": "semi-auto", "name_en": "Semi-automatic shotgun", "kind": "gun", "starter": false, "price": null, "effect": {"shots": 3, "reload_seconds": 1.6, "hit_radius": 1.1}},
+    {"id": "hunting-dog", "name_en": "Hunting dog", "kind": "special", "starter": false, "price": null, "effect": {"flushes_extra_birds": true, "duration_seconds": 20}}
+  ]
+}

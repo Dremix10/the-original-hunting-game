@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "schema": 1,
+  "generated": "2026-12-07",
+  "notes": {
+    "status": "Every number in this file is a scaffold placeholder proposed by Claude so that one round is playable. None of it is tuned or approved",
+    "units": "Distances and speeds are in points on a 390-point-wide screen and scale with the screen. Times are in seconds, angles in degrees. Altitude runs from 0 at the ground line to 1 at field.sky_top",
+    "fallbacks": "The fallback numbers in scoring and economy apply only where species.json, shop.json or areas.json still holds null. A number set there always wins",
+    "round": "How a round ends is an open question. duration_seconds null removes the clock. strikes null removes the strike limit. seconds_added_per_hit above 0 turns the clock into a time attack",
+    "difficulty": "level = 1 + seconds played / seconds_per_level, with no upper limit. Speed has no cap. The caps on birds on screen and randomness keep the game readable",
+    "spawn": "Each species' chance to appear is its role weight times its spawn_weight. dog_spawn_rate and dog_extra_birds apply while the hunting dog is out",
+    "flight": "flight.defaults holds every bird property. flight.species overrides single properties for one species id. speed comes from speed_by_rank and the species' flight.speed rank in species.json, unless a species sets speed here",
+    "economy": "Money is in euros. unlock_mode is money, score or either. The fallback steps multiply by the item's or area's position in its file",
+    "placeholders": "The colours stand in for artwork. An image in the asset catalogue named after a species id, or area-<area id>, replaces the placeholder",
+    "map": "Where each area's pin sits on the map of Cyprus, in degrees (WGS84). An area with no entry is listed under the map without a pin",
+    "scenery": "The background of each area, painted from layers in order, back to front. Kinds: sky, sun, clouds, sea, lake, hills, mountains, ridge, cliffs, arch, lighthouse, chapel, castle, islets, pines, cedars, palms, windmills, fields, reservoir, ground, scrub, rocks. at and height are fractions of the screen from the left and from the bottom, side is left or right, count is how many, color and color2 are #RRGGBB. Layers after ground are drawn in front of the birds. An area with no entry uses default"
+  },
+  "round": {
+    "duration_seconds": 60,
+    "seconds_added_per_hit": 0,
+    "strikes": 3,
+    "strike_on_protected_hit": true,
+    "strike_on_escape": false
+  },
+  "difficulty": {
+    "seconds_per_level": 10,
+    "speed_gain_per_level": 0.07,
+    "spawn_interval_start": 1.3,
+    "spawn_interval_factor_per_level": 0.9,
+    "spawn_interval_floor": 0.3,
+    "max_birds_start": 4,
+    "max_birds_gain_per_level": 0.6,
+    "max_birds_cap": 14,
+    "randomness_start": 0.1,
+    "randomness_gain_per_level": 0.03,
+    "randomness_cap": 0.6,
+    "agility_gain_per_level": 0.1,
+    "size_factor_per_level": 0.985,
+    "size_factor_floor": 0.6,
+    "protected_weight_gain_per_level": 0.03
+  },
+  "spawn": {
+    "first_spawn_delay": 0.5,
+    "interval_jitter": 0.3,
+    "game_weight": 1,
+    "special_weight": 0.15,
+    "protected_weight": 0.35,
+    "protected_weight_cap": 0.9,
+    "flock_spacing": 1.3,
+    "dog_spawn_rate": 2,
+    "dog_extra_birds": 3
+  },
+  "shooting": {
+    "tap_radius": 22,
+    "hitbox_scale": 1
+  },
+  "field": {
+    "ground_height": 0.14,
+    "sky_top": 0.88
+  },
+  "scoring": {
+    "points_per_difficulty": 10,
+    "fallback_difficulty": 3,
+    "special_multiplier": 3,
+    "protected_penalty": 50
+  },
+  "economy": {
+    "currency_symbol": "€",
+    "start_money": 0,
+    "fallback_bird_value": 2,
+    "fallback_item_price_step": 40,
+    "free_areas": 1,
+    "unlock_mode": "either",
+    "fallback_unlock_price_step": 60,
+    "fallback_unlock_score_step": 500
+  },
+  "flight": {
+    "speed_by_rank": [60, 95, 135, 180, 230],
+    "defaults": {
+      "speed_jitter": 0.1,
+      "speed_change_interval": 0,
+      "speed_change_amount": 0,
+      "turn_interval": 0,
+      "turn_angle": 0,
+      "reverse_chance": 0,
+      "wave_amplitude": 0,
+      "wave_period": 1,
+      "entry_sides": 1,
+      "entry_top": 0,
+      "entry_bottom": 0,
+      "entry_spread": 12,
+      "altitude_min": 0.15,
+      "altitude_max": 0.9,
+      "ground": 0,
+      "size": 44,
+      "spawn_weight": 1,
+      "flock_min": 1,
+      "flock_max": 1,
+      "max_seconds": 14
+    },
+    "species": [
+      {"id": "chukar", "values": {"entry_bottom": 3, "entry_spread": 20, "turn_interval": 1.6, "turn_angle": 15, "size": 46}},
+      {"id": "black-francolin", "values": {"entry_bottom": 1, "entry_spread": 5, "altitude_min": 0.02, "altitude_max": 0.3, "size": 46}},
+      {"id": "woodpigeon", "values": {"altitude_min": 0.55, "altitude_max": 1, "turn_interval": 2.2, "turn_angle": 25, "size": 50}},
+      {"id": "turtle-dove", "values": {"wave_amplitude": 12, "wave_period": 0.55, "size": 38}},
+      {"id": "quail", "values": {"entry_bottom": 1, "entry_spread": 6, "altitude_min": 0, "altitude_max": 0.2, "size": 30}},
+      {"id": "thrush", "values": {"speed_change_interval": 0.8, "speed_change_amount": 0.5, "flock_max": 3, "size": 34}},
+      {"id": "woodcock", "values": {"turn_interval": 0.5, "turn_angle": 40, "altitude_min": 0.1, "altitude_max": 0.6, "size": 40}},
+      {"id": "mallard", "values": {"flock_min": 2, "flock_max": 3, "entry_spread": 6, "size": 52}},
+      {"id": "hare", "values": {"ground": 1, "turn_interval": 0.9, "reverse_chance": 0.35, "speed_change_interval": 0.7, "speed_change_amount": 0.4, "wave_amplitude": 8, "wave_period": 0.35, "size": 44}},
+      {"id": "blackcap", "values": {"altitude_min": 0, "altitude_max": 0.35, "speed_change_interval": 0.6, "speed_change_amount": 0.6, "turn_interval": 0.9, "turn_angle": 20, "size": 26}},
+      {"id": "robin", "values": {"altitude_min": 0, "altitude_max": 0.25, "wave_amplitude": 10, "wave_period": 0.5, "size": 26}},
+      {"id": "bee-eater", "values": {"flock_min": 2, "flock_max": 4, "wave_amplitude": 26, "wave_period": 1.6, "size": 34}},
+      {"id": "golden-oriole", "values": {"wave_amplitude": 20, "wave_period": 1.4, "size": 36}},
+      {"id": "bonelli-eagle", "values": {"altitude_min": 0.7, "altitude_max": 1, "turn_interval": 1.2, "turn_angle": 18, "flock_max": 2, "spawn_weight": 0.3, "size": 84}},
+      {"id": "griffon-vulture", "values": {"altitude_min": 0.7, "altitude_max": 1, "entry_spread": 4, "size": 100}},
+      {"id": "flamingo", "values": {"flock_min": 3, "flock_max": 5, "entry_spread": 4, "altitude_min": 0.3, "altitude_max": 0.8, "size": 72}}
+    ]
+  },
+  "map": {
+    "areas": [
+      {"id": "cape-greco", "lat": 34.963, "lon": 34.076},
+      {"id": "kokkinochoria", "lat": 35.025, "lon": 33.84},
+      {"id": "larnaka-salt-lake", "lat": 34.885, "lon": 33.615},
+      {"id": "akrotiri", "lat": 34.6, "lon": 32.97},
+      {"id": "troodos", "lat": 34.93, "lon": 32.87},
+      {"id": "pafos-forest", "lat": 35.02, "lon": 32.66},
+      {"id": "akamas", "lat": 35.04, "lon": 32.35},
+      {"id": "mesaoria", "lat": 35.15, "lon": 33.55},
+      {"id": "pentadaktylos", "lat": 35.29, "lon": 33.4},
+      {"id": "kormakitis", "lat": 35.35, "lon": 33.0},
+      {"id": "karpasia", "lat": 35.55, "lon": 34.25}
+    ]
+  },
+  "scenery": {
+    "default": [
+      {"kind": "sky"}, {"kind": "sun"}, {"kind": "hills", "height": 0.3}, {"kind": "fields"},
+      {"kind": "ground"}, {"kind": "scrub", "count": 6}
+    ],
+    "areas": [
+      {"id": "cape-greco", "layers": [
+        {"kind": "sky"}, {"kind": "sun", "at": 0.22, "height": 0.8}, {"kind": "clouds", "count": 3},
+        {"kind": "sea", "height": 0.36}, {"kind": "arch", "at": 0.55, "height": 0.36},
+        {"kind": "cliffs", "side": "right", "height": 0.46}, {"kind": "lighthouse", "at": 0.86, "height": 0.46},
+        {"kind": "cliffs", "side": "left", "height": 0.3}, {"kind": "chapel", "at": 0.1, "height": 0.3},
+        {"kind": "ground", "color": "#E6D7B4"}, {"kind": "scrub", "count": 5}, {"kind": "rocks", "count": 4}
+      ]},
+      {"id": "kokkinochoria", "layers": [
+        {"kind": "sky"}, {"kind": "sun", "at": 0.78}, {"kind": "clouds", "count": 2},
+        {"kind": "hills", "height": 0.3, "color": "#C9925C"}, {"kind": "fields", "color": "#D9B44A", "color2": "#8FA548"},
+        {"kind": "reservoir", "at": 0.3}, {"kind": "windmills", "count": 3},
+        {"kind": "ground", "color": "#B5552E"}, {"kind": "scrub", "count": 4}
+      ]},
+      {"id": "larnaka-salt-lake", "layers": [
+        {"kind": "sky", "color": "#7FC4EA", "color2": "#FBE3D1"}, {"kind": "sun", "at": 0.3, "height": 0.62},
+        {"kind": "hills", "height": 0.32, "color": "#A9B6C9"}, {"kind": "lake", "height": 0.3},
+        {"kind": "palms", "at": 0.82, "count": 4}, {"kind": "ground", "color": "#DCC79B"}, {"kind": "scrub", "count": 3}
+      ]},
+      {"id": "akrotiri", "layers": [
+        {"kind": "sky"}, {"kind": "sun"}, {"kind": "sea", "height": 0.34}, {"kind": "cliffs", "side": "left", "height": 0.5},
+        {"kind": "lake", "height": 0.27}, {"kind": "ground", "color": "#D8C79E"}, {"kind": "scrub", "count": 4}
+      ]},
+      {"id": "troodos", "layers": [
+        {"kind": "sky", "color": "#5AA6E0", "color2": "#E3F1FA"}, {"kind": "clouds", "count": 4},
+        {"kind": "mountains", "height": 0.56, "color": "#8FA7C4"}, {"kind": "mountains", "height": 0.42, "color": "#4E7A55", "count": 4},
+        {"kind": "pines", "count": 14, "height": 0.3}, {"kind": "ground", "color": "#7A5C3A"}, {"kind": "rocks", "count": 3}, {"kind": "scrub", "count": 3}
+      ]},
+      {"id": "pafos-forest", "layers": [
+        {"kind": "sky", "color": "#5AA6E0", "color2": "#EAF2E3"}, {"kind": "clouds", "count": 2},
+        {"kind": "mountains", "height": 0.5, "color": "#7E9A86", "count": 3}, {"kind": "cedars", "count": 7, "height": 0.34},
+        {"kind": "pines", "count": 8, "height": 0.26}, {"kind": "ground", "color": "#6E5A3C"}, {"kind": "scrub", "count": 5}
+      ]},
+      {"id": "akamas", "layers": [
+        {"kind": "sky"}, {"kind": "sun", "at": 0.7}, {"kind": "sea", "height": 0.32}, {"kind": "cliffs", "side": "left", "height": 0.38},
+        {"kind": "hills", "height": 0.26, "color": "#7E9B57"}, {"kind": "ground", "color": "#C8B48A"}, {"kind": "scrub", "count": 6}, {"kind": "rocks", "count": 3}
+      ]},
+      {"id": "mesaoria", "layers": [
+        {"kind": "sky", "color": "#6FB6E8", "color2": "#FCEBC8"}, {"kind": "sun", "at": 0.7, "height": 0.75},
+        {"kind": "ridge", "height": 0.33, "color": "#A7B0BE"}, {"kind": "fields", "color": "#E2BE5A", "color2": "#C9A447"},
+        {"kind": "ground", "color": "#C9A45C"}, {"kind": "scrub", "count": 3}
+      ]},
+      {"id": "pentadaktylos", "layers": [
+        {"kind": "sky"}, {"kind": "clouds", "count": 2}, {"kind": "ridge", "height": 0.58, "color": "#B7B0A2"},
+        {"kind": "castle", "at": 0.36, "height": 0.58}, {"kind": "pines", "count": 9, "height": 0.27},
+        {"kind": "ground", "color": "#A89270"}, {"kind": "scrub", "count": 5}, {"kind": "rocks", "count": 4}
+      ]},
+      {"id": "kormakitis", "layers": [
+        {"kind": "sky"}, {"kind": "sun", "at": 0.25}, {"kind": "sea", "height": 0.32}, {"kind": "hills", "height": 0.25, "color": "#9FA86A"},
+        {"kind": "pines", "count": 5, "height": 0.22}, {"kind": "fields", "color": "#D8BA62", "color2": "#B9A35A"},
+        {"kind": "ground", "color": "#B9A27A"}, {"kind": "rocks", "count": 5}
+      ]},
+      {"id": "karpasia", "layers": [
+        {"kind": "sky"}, {"kind": "sun", "at": 0.72, "height": 0.7}, {"kind": "sea", "height": 0.34}, {"kind": "islets", "at": 0.78, "height": 0.34},
+        {"kind": "hills", "height": 0.27, "color": "#7F9A5E"}, {"kind": "ground", "color": "#D4BE8C"}, {"kind": "scrub", "count": 7}
+      ]}
+    ]
+  },
+  "placeholders": {
+    "show_names": true,
+    "colors": [
+      {"id": "chukar", "color": "#A39887"},
+      {"id": "black-francolin", "color": "#2B2B2B"},
+      {"id": "woodpigeon", "color": "#8C96A3"},
+      {"id": "turtle-dove", "color": "#C98B5E"},
+      {"id": "quail", "color": "#9A7B4F"},
+      {"id": "thrush", "color": "#8B6B4A"},
+      {"id": "woodcock", "color": "#7A5A3A"},
+      {"id": "mallard", "color": "#2E7D5B"},
+      {"id": "hare", "color": "#B89B72"},
+      {"id": "blackcap", "color": "#6E7378"},
+      {"id": "robin", "color": "#E0662F"},
+      {"id": "bee-eater", "color": "#2BB6B0"},
+      {"id": "golden-oriole", "color": "#F2C81E"},
+      {"id": "bonelli-eagle", "color": "#5B4636"},
+      {"id": "griffon-vulture", "color": "#C2A77C"},
+      {"id": "flamingo", "color": "#F28CA8"}
+    ]
+  }
+}
